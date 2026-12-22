@@ -1,0 +1,18 @@
+# Secrets — NEVER commit
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# WhatsApp sessions & runtime data (pairing credentials!)
+auth_info/
+data/
+tmp/
+temp/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
