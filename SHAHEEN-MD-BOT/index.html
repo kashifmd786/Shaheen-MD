@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHAHEEN-MD-BOT | WhatsApp Bot Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00c853;
+            --primary-glow: rgba(0, 200, 83, 0.35);
+            --primary-dark: #009624;
+            --bg-dark: #060b14;
+            --card-bg: rgba(17, 25, 40, 0.78);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --input-bg: rgba(10, 15, 28, 0.85);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(0, 200, 83, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 15, 28, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: #fff !important;
+            font-size: 1.35rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--primary);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.6; }
+        }
+
+        .active-pill {
+            background: rgba(0, 200, 83, 0.12);
+            border: 1px solid rgba(0, 200, 83, 0.35);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Main Container */
+        .main-wrapper {
+            max-width: 680px;
+            margin: 28px auto 0;
+            padding: 0 16px;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            margin-bottom: 22px;
+        }
+
+        /* Hero / Custom Image Banner */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 170px;
+            background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #022c22 100%);
+            overflow: hidden;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(17, 25, 40, 0.95) 0%, rgba(17, 25, 40, 0.2) 100%);
+        }
+
+        .hero-profile {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            padding: 0 24px 20px;
+            margin-top: -48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .bot-avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), #059669);
+            border: 4px solid #111928;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #fff;
+        }
+
+        .bot-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-text h4 {
+            margin: 0;
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: #fff;
+        }
+
+        .hero-text p {
+            margin: 2px 0 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .card-body-custom {
+            padding: 24px;
+        }
+
+        /* Form Elements */
+        .form-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control, .form-select {
+            background-color: var(--input-bg) !important;
+            border: 1px solid var(--card-border) !important;
+            color: #fff !important;
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.18) !important;
+            outline: none;
+        }
+
+        .form-select option {
+            background-color: #0f172a;
+            color: #fff;
+        }
+
+        /* Country + Phone Group */
+        .phone-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .country-select {
+            width: 155px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .btn-emerald {
+            background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
+            border: none;
+            color: #041b0e;
+            font-weight: 800;
+            border-radius: 12px;
+            padding: 13px 22px;
+            font-size: 0.95rem;
+            letter-spacing: 0.4px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 20px var(--primary-glow);
+        }
+
+        .btn-emerald:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(0, 200, 83, 0.45);
+            color: #021109;
+        }
+
+        .btn-emerald:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-danger-soft {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 7px 14px;
+            transition: 0.2s;
+        }
+
+        .btn-danger-soft:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        /* Section Divider */
+        .step-box {
+            border-top: 1px solid var(--card-border);
+            margin-top: 22px;
+            padding-top: 22px;
+            animation: fadeSlide 0.35s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            margin-top: 18px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar-custom {
+            width: 0%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), #34d399);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .loading-text {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Pairing Code Display Box */
+        .code-display-box {
+            display: none;
+            margin-top: 20px;
+            background: rgba(0, 200, 83, 0.08);
+            border: 1px dashed var(--primary);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .code-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #34d399;
+            margin: 8px 0 14px;
+            word-break: break-all;
+        }
+
+        .error-box {
+            display: none;
+            margin-top: 16px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Status & Console */
+        .status-badge {
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .connected {
+            background: rgba(0, 200, 83, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(0, 200, 83, 0.4);
+        }
+
+        .disconnected {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        .console-body {
+            background: #030712;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            height: 260px;
+            overflow-y: auto;
+            padding: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: #10b981;
+            line-height: 1.6;
+        }
+
+        .hidden { display: none !important; }
+
+        .helper-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .footer-credit {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+
+        .footer-credit span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .phone-group {
+                flex-direction: column;
+            }
+            .country-select {
+                width: 100%;
+            }
+            .code-value {
+                font-size: 1.45rem;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container d-flex justify-content-between align-items-center" style="max-width: 680px;">
+            <a class="navbar-brand" href="#">
+                <span class="brand-dot"></span>
+                SHAHEEN-MD-BOT
+            </a>
+            <div class="active-pill">
+                <i class="fas fa-bolt"></i>
+                <span>Active: <strong id="totalActive">0</strong></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+
+        <!-- Main Card -->
+        <div class="glass-card">
+            <!-- 🖼️ Custom Front Banner Image -->
+            <!-- اپنی امیج لگانے کے لیے نیچے JavaScript میں BRAND_BANNER_URL اور BOT_AVATAR_URL تبدیل کریں -->
+            <div class="hero-banner">
+                <img id="bannerImg" src="" alt="Banner" style="display:none;">
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="hero-profile">
+                <div class="bot-avatar" id="avatarContainer">
+                    <i class="fas fa-robot" id="avatarIcon"></i>
+                    <img id="avatarImg" src="" alt="Bot Logo" style="display:none;">
+                </div>
+                <div class="hero-text">
+                    <h4>WhatsApp Multi-Device Panel</h4>
+                    <p>Secure Pairing • Fast Connection • Live Console</p>
+                </div>
+            </div>
+
+            <div class="card-body-custom">
+
+                <!-- STAGE 1: Bot Name + Country Number -> Continue -> Pairing Code -->
+                <div id="stage1">
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fas fa-robot me-1"></i> Bot Name (Unique ID)</label>
+                        <input type="text" id="userIdInput" class="form-control" placeholder="Enter Unique Bot Name (e.g., ShaheenBot1)">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fab fa-whatsapp me-1"></i> Country & WhatsApp Number</label>
+                        <div class="phone-group">
+                            <select id="countryCode" class="form-select country-select">
+                                <option value="92" selected>🇵🇰 +92 (PK)</option>
+                                <option value="91">🇮🇳 +91 (IN)</option>
+                                <option value="971">🇦🇪 +971 (UAE)</option>
+                                <option value="966">🇸🇦 +966 (KSA)</option>
+                                <option value="44">🇬🇧 +44 (UK)</option>
+                                <option value="1">🇺🇸 +1 (US/CA)</option>
+                                <option value="880">🇧🇩 +880 (BD)</option>
+                                <option value="93">🇦🇫 +93 (AF)</option>
+                                <option value="90">🇹🇷 +90 (TR)</option>
+                                <option value="60">🇲🇾 +60 (MY)</option>
+                                <option value="62">🇮🇩 +62 (ID)</option>
+                                <option value="234">🇳🇬 +234 (NG)</option>
+                                <option value="20">🇪🇬 +20 (EG)</option>
+                                <option value="49">🇩🇪 +49 (DE)</option>
+                                <option value="39">🇮🇹 +39 (IT)</option>
+                                <option value="33">🇫🇷 +33 (FR)</option>
+                                <option value="61">🇦🇺 +61 (AU)</option>
+                                <option value="27">🇿🇦 +27 (ZA)</option>
+                                <option value="974">🇶🇦 +974 (QA)</option>
+                                <option value="965">🇰🇼 +965 (KW)</option>
+                                <option value="968">🇴🇲 +968 (OM)</option>
+                            </select>
+                            <input type="tel" class="form-control" id="pairNumber" placeholder="3001234567 (without leading 0)">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-emerald w-100" id="continueBtn" onclick="proceedToPair()">
+                        CONTINUE <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+
+                    <!-- Step 2: Shows below after clicking Continue -->
+                    <div id="pairingStep" class="step-box hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-2 px-3 rounded-3" style="background: rgba(255,255,255,0.04); border: 1px solid var(--card-border);">
+                            <span style="font-size: 0.85rem; color: var(--muted);">Target Number:</span>
+                            <strong id="previewNumber" style="color: var(--primary); font-family: 'JetBrains Mono', monospace;"></strong>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-lock me-1"></i> Admin Password (ADMIN_PASSWORD)</label>
+                            <input type="password" class="form-control" id="adminPassword" placeholder="Required for web pairing / logout" autocomplete="current-password">
+                        </div>
+
+                        <button class="btn btn-emerald w-100" id="pairBtn">
+                            <i class="fas fa-link me-2"></i> GENERATE PAIRING CODE
+                        </button>
+
+                        <!-- Loading Bar -->
+                        <div id="progressContainer">
+                            <div class="progress-container" style="display:block;">
+                                <div id="progressBar" class="progress-bar-custom"></div>
+                            </div>
+                            <div class="loading-text">⏳ Connecting to WhatsApp servers... Please wait.</div>
+                        </div>
+
+                        <!-- Error Box -->
+                        <div id="errorBox" class="error-box"></div>
+
+                        <!-- Pairing Code Output -->
+                        <div id="codeBox" class="code-display-box">
+                            <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted);">
+                                Your WhatsApp Pairing Code
+                            </div>
+                            <div class="code-value" id="pairingResult">---- ----</div>
+                            <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="copyCode()">
+                                <i class="fas fa-copy me-1"></i> Copy Code
+                            </button>
+                        </div>
+
+                        <p class="helper-note">
+                            Web pairing needs <code>ADMIN_PASSWORD</code> set on the server. Telegram se pair karna zyada asaan hai: bot ko <code>/start</code> bhejein.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STAGE 2: Connected Dashboard & Live Console -->
+                <div id="stage2" class="hidden">
+                    <div class="d-flex justify-content-between align-items-center mb-3 p-3 rounded-3" style="background: rgba(255,255,255,0.04); border: 1px solid var(--card-border);">
+                        <div>
+                            <span id="connectionStatus" class="status-badge disconnected">DISCONNECTED</span>
+                            <div class="mt-1 fw-bold" id="activeBotName" style="font-size: 0.95rem;"></div>
+                        </div>
+                        <button class="btn btn-danger-soft btn-sm" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt me-1"></i> LOGOUT
+                        </button>
+                    </div>
+
+                    <div class="mb-2 d-flex justify-content-between align-items-center">
+                        <span class="form-label mb-0"><i class="fas fa-terminal me-1"></i> Live Console</span>
+                        <button class="btn btn-sm text-muted p-0" style="font-size: 0.78rem;" onclick="document.getElementById('console').innerHTML=''">
+                            <i class="fas fa-trash-alt me-1"></i> Clear
+                        </button>
+                    </div>
+                    <div class="console-body" id="console"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-credit">
+            Powered by <span>Shaheen TV Developers</span>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        /* =========================================================
+           🖼️ CUSTOM IMAGES SETTINGS
+           یہاں اپنی امیج کا URL یا لوکل فائل کا نام (مثلاً banner.jpg) ڈالیں
+           ========================================================= */
+        const BRAND_BANNER_URL = ""; // مثال: "https://example.com/banner.jpg" یا "banner.jpg"
+        const BOT_AVATAR_URL   = ""; // مثال: "https://example.com/logo.png" یا "logo.png"
+
+        // Load custom images if provided
+        if (BRAND_BANNER_URL.trim() !== "") {
+            const bImg = document.getElementById('bannerImg');
+            bImg.src = BRAND_BANNER_URL;
+            bImg.style.display = 'block';
+        }
+        if (BOT_AVATAR_URL.trim() !== "") {
+            const aImg = document.getElementById('avatarImg');
+            aImg.src = BOT_AVATAR_URL;
+            aImg.style.display = 'block';
+            document.getElementById('avatarIcon').style.display = 'none';
+        }
+
+        /* =========================================================
+           SOCKET.IO & PAIRING LOGIC
+           ========================================================= */
+        const socket = io();
+        let currentUserId = null;
+        let fullPhoneNumber = "";
+        let lastCode = "";
+        let isPairing = false;
+        let progressInterval = null;
+
+        function getFormattedNumber() {
+            const code = document.getElementById('countryCode').value.trim();
+            let raw = document.getElementById('pairNumber').value.replace(/\D/g, '');
+            // Remove leading zero if user typed it
+            if (raw.startsWith('0')) {
+                raw = raw.substring(1);
+            }
+            return raw ? code + raw : "";
+        }
+
+        function proceedToPair() {
+            const userId = document.getElementById('userIdInput').value.trim();
+            const rawNum = document.getElementById('pairNumber').value.replace(/\D/g, '');
+
+            if (!userId) return alert('Please enter a unique Bot Name.');
+            if (!rawNum || rawNum.length < 6) return alert('Please enter a valid WhatsApp number.');
+
+            currentUserId = userId;
+            fullPhoneNumber = getFormattedNumber();
+
+            socket.emit('set-user', userId);
+            document.getElementById('activeBotName').innerText = "Bot: " + userId;
+            document.getElementById('previewNumber').innerText = "+" + fullPhoneNumber;
+
+            // Show pairing step smoothly below
+            document.getElementById('pairingStep').classList.remove('hidden');
+            document.getElementById('errorBox').style.display = 'none';
+            document.getElementById('codeBox').style.display = 'none';
+
+            // Scroll smoothly to pairing section
+            document.getElementById('pairingStep').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function copyCode() {
+            if (!lastCode) return;
+            navigator.clipboard.writeText(lastCode).then(() => {
+                alert('Pairing code copied: ' + lastCode);
+            });
+        }
+
+        socket.on('total-active', (count) => {
+            document.getElementById('totalActive').innerText = count;
+        });
+
+        socket.on('pairing-code', (code) => {
+            clearInterval(progressInterval);
+            lastCode = code;
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('errorBox').style.display = 'none';
+            document.getElementById('pairingResult').innerText = code;
+            document.getElementById('codeBox').style.display = 'block';
+            isPairing = false;
+            document.getElementById('pairBtn').disabled = false;
+        });
+
+        socket.on('pair-error', (message) => {
+            clearInterval(progressInterval);
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('codeBox').style.display = 'none';
+            const errBox = document.getElementById('errorBox');
+            errBox.innerText = "❌ " + message;
+            errBox.style.display = 'block';
+            isPairing = false;
+            document.getElementById('pairBtn').disabled = false;
+        });
+
+        socket.on('console', (log) => {
+            const consoleDiv = document.getElementById('console');
+            const entry = document.createElement('div');
+            entry.textContent = `[${log.timestamp}] ${log.message}`;
+            consoleDiv.appendChild(entry);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        });
+
+        socket.on('connection-status', (status) => {
+            const badge = document.getElementById('connectionStatus');
+            if (status.connected) {
+                badge.className = 'status-badge connected';
+                badge.innerText = 'CONNECTED';
+                document.getElementById('stage1').classList.add('hidden');
+                document.getElementById('stage2').classList.remove('hidden');
+                document.getElementById('progressContainer').style.display = 'none';
+            } else {
+                badge.className = 'status-badge disconnected';
+                badge.innerText = 'DISCONNECTED';
+            }
+        });
+
+        document.getElementById('pairBtn').onclick = () => {
+            if (isPairing) return;
+
+            fullPhoneNumber = getFormattedNumber();
+            if (!fullPhoneNumber) return alert('Enter a valid WhatsApp number');
+
+            isPairing = true;
+            document.getElementById('pairBtn').disabled = true;
+
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+
+            document.getElementById('errorBox').style.display = 'none';
+            document.getElementById('codeBox').style.display = 'none';
+            progressContainer.style.display = 'block';
+            progressBar.style.width = '0%';
+
+            let width = 0;
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                if (width >= 92) {
+                    clearInterval(progressInterval);
+                } else {
+                    width += 2;
+                    progressBar.style.width = width + '%';
+                }
+            }, 100);
+
+            socket.emit('pair-request', {
+                userId: currentUserId,
+                number: fullPhoneNumber,
+                password: document.getElementById('adminPassword').value
+            });
+
+            setTimeout(() => {
+                isPairing = false;
+                document.getElementById('pairBtn').disabled = false;
+            }, 10000);
+        };
+
+        document.getElementById('logoutBtn').onclick = () => {
+            socket.emit('logout', {
+                userId: currentUserId,
+                password: document.getElementById('adminPassword').value
+            });
+        };
+    </script>
+</body>
+</html>
